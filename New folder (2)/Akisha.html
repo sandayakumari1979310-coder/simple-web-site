@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WELCOME TO AKISHA WEB SITE</title>
+  <meta name="description" content="A single-file responsive website with a sticky navbar, hero, gallery, cards, and a contact form. Uses web-hosted images.">
+  <style>
+    /* ----- CSS RESET (lightweight) ----- */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; height: 100%; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    :root {
+      --bg: #0b0f19;
+      --panel: #12182a;
+      --ink: #e9edf5;
+      --muted: #a6b0c3;
+      --accent: #7c9cff;
+      --accent-2: #6ce5b1;
+      --ring: rgba(124, 156, 255, 0.35);
+      --shadow: 0 10px 30px rgba(0,0,0,0.35);
+      --radius: 16px;
+      --radius-sm: 12px;
+      --gap: 24px;
+      --maxw: 1100px;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, 'Helvetica Neue', Arial, 'Noto Sans',
+        'Apple Color Emoji', 'Segoe UI Emoji';
+      color: var(--ink);
+      background: radial-gradient(1200px 800px at 80% -10%, #1a2240 0%, transparent 70%),
+                  radial-gradient(900px 600px at -10% 20%, #0e3a34 0%, transparent 70%),
+                  var(--bg);
+      line-height: 1.6;
+    }
+
+    /* ----- NAVBAR ----- */
+    .nav {
+      position: sticky; top: 0; z-index: 1000;
+      backdrop-filter: saturate(160%) blur(10px);
+      background: rgba(10, 15, 30, 0.65);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .nav .wrap { max-width: var(--maxw); margin: 0 auto; display: flex; align-items: center; gap: 16px; padding: 12px 20px; }
+    .brand { font-weight: 800; letter-spacing: 0.5px; font-size: 1.05rem; display: flex; align-items: center; gap: 10px; }
+    .brand .logo { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: var(--shadow); }
+
+    .navlinks { margin-left: auto; display: flex; gap: 18px; align-items: center; }
+    .navlinks a { padding: 8px 10px; border-radius: 999px; color: var(--muted); transition: 200ms ease; }
+    .navlinks a:hover, .navlinks a:focus { color: var(--ink); background: rgba(255,255,255,0.06); outline: none; }
+
+    .cta { margin-left: 8px; padding: 10px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.15); background: linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0.03)); box-shadow: var(--shadow); color: var(--ink); }
+    .cta:hover { border-color: rgba(255,255,255,0.25); }
+
+    /* Mobile menu */
+    .menu-btn { display: none; margin-left: auto; width: 40px; height: 40px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: transparent; color: var(--ink); }
+    @media (max-width: 760px) {
+      .navlinks { display: none; position: absolute; left: 12px; right: 12px; top: 60px; padding: 10px; border-radius: var(--radius); background: rgba(10, 15, 30, 0.95); border: 1px solid rgba(255,255,255,0.06); flex-direction: column; gap: 6px; }
+      .navlinks.show { display: flex; }
+      .menu-btn { display: inline-grid; place-items: center; }
+      .cta { width: 100%; text-align: center; }
+    }
+
+    /* ----- HERO ----- */
+    .hero { max-width: var(--maxw); margin: 40px auto; padding: 0 20px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: var(--gap); align-items: center; }
+    .hero h1 { line-height: 1.1; font-weight: 900; font-size: clamp(2rem, 1.8rem + 1.8vw, 3.2rem); margin: 0 0 10px; }
+    .hero p { color: var(--muted); margin: 0 0 22px; }
+    .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { cursor: pointer; padding: 12px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.15); background: linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0.03)); color: var(--ink); box-shadow: var(--shadow); }
+    .btn.secondary { background: transparent; }
+    .hero .art {
+      border-radius: var(--radius); overflow: hidden; border: 1px solid rgba(255,255,255,0.08); box-shadow: var(--shadow);
+    }
+    .hero .art img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16/11; }
+
+    @media (max-width: 960px) { .hero { grid-template-columns: 1fr; } }
+
+    /* ----- FEATURED STRIP ----- */
+    .strip { max-width: var(--maxw); margin: 24px auto 0; padding: 0 20px; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); }
+    .tile { background: var(--panel); border: 1px solid rgba(255,255,255,0.06); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); display: grid; gap: 10px; }
+    .tile img { border-radius: var(--radius-sm); aspect-ratio: 16/9; object-fit: cover; }
+    .tile h3 { margin: 4px 0 0; font-size: 1.05rem; }
+    .tile p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    @media (max-width: 960px) { .strip { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .strip { grid-template-columns: 1fr; } }
+
+    /* ----- GALLERY ----- */
+    .section { max-width: var(--maxw); margin: 60px auto; padding: 0 20px; }
+    .section h2 { margin: 0 0 14px; font-size: clamp(1.3rem, 1.15rem + 1vw, 2rem); }
+    .section p.lead { margin: 0 0 22px; color: var(--muted); }
+
+    .gallery { display: grid; gap: var(--gap); grid-template-columns: repeat(12, 1fr); }
+    .gallery .g1 { grid-column: span 7; }
+    .gallery .g2 { grid-column: span 5; }
+    .gallery .g3 { grid-column: span 4; }
+    .gallery .g4 { grid-column: span 8; }
+    .gallery img { border-radius: var(--radius); border: 1px solid rgba(255,255,255,0.06); box-shadow: var(--shadow); height: 100%; width: 100%; object-fit: cover; }
+    @media (max-width: 900px) { .gallery .g1, .gallery .g2, .gallery .g3, .gallery .g4 { grid-column: span 12; } }
+
+    /* ----- CARDS / ARTICLES ----- */
+    .cards { display: grid; gap: var(--gap); grid-template-columns: repeat(3, 1fr); }
+    .card { background: var(--panel); border: 1px solid rgba(255,255,255,0.06); border-radius: var(--radius); overflow: clip; box-shadow: var(--shadow); display: grid; }
+    .card img { aspect-ratio: 16/9; object-fit: cover; }
+    .card .body { padding: 16px; display: grid; gap: 10px; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12); color: var(--muted); font-size: 0.85rem; }
+    .card h3 { margin: 0; font-size: 1.1rem; }
+    .card p { margin: 0; color: var(--muted); }
+    .card .actions { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+    .link { color: var(--accent); text-decoration: underline; }
+    @media (max-width: 960px) { .cards { grid-template-columns: 1fr; } }
+
+    /* ----- CONTACT ----- */
+    form { display: grid; gap: 12px; max-width: 680px; }
+    label { font-size: 0.95rem; color: var(--muted); }
+    input, textarea { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.04); color: var(--ink); }
+    input:focus, textarea:focus { outline: 2px solid var(--ring); border-color: transparent; }
+    textarea { min-height: 120px; resize: vertical; }
+
+    /* ----- FOOTER ----- */
+    footer { margin: 60px 0 40px; color: var(--muted); text-align: center; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <!-- ===== NAVBAR ===== -->
+  <header class="nav" role="navigation" aria-label="Main">
+    <div class="wrap">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <a href="#home">MySite</a>
+      </div>
+
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navlinks" aria-label="Toggle menu">☰</button>
+
+      <nav class="navlinks" id="navlinks">
+        <a href="#home">Home</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#articles">Articles</a>
+        <a href="#contact">Contact</a>
+        <a class="cta" href="#contact">Get in touch</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <main id="home" class="hero">
+    <section>
+      <h1>Build something beautiful — in a single HTML file</h1>
+      <p>Clean, responsive layout with a sticky navbar, web-hosted pictures, cards, and a contact form. Copy this into Notepad, save as <strong>index.html</strong>, and open in your browser.</p>
+      <div class="actions">
+        <a class="btn" href="#gallery">Explore Gallery</a>
+        <a class="btn secondary" href="#articles">Read Articles</a>
+      </div>
+    </section>
+    <figure class="art" aria-label="Hero image">
+      <!-- Web image from Unsplash (free to hotlink). Replace with any image URL you want. -->
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1600&auto=format&fit=crop" alt="City skyline at dusk with colorful lights" />
+    </figure>
+  </main>
+
+  <!-- ===== FEATURED STRIP ===== -->
+  <section class="strip" aria-label="Featured">
+    <article class="tile">
+      <img src="https://images.unsplash.com/photo-1482192596544-9eb780fc7f66?q=80&w=1400&auto=format&fit=crop" alt="Close-up of a keyboard with code on screen" />
+      <h3>Fast to Edit</h3>
+      <p>All styles are inside this file. Change colors, fonts, and spacing quickly.</p>
+    </article>
+    <article class="tile">
+      <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1400&auto=format&fit=crop" alt="Developer workspace with laptop and code" />
+      <h3>Responsive by Default</h3>
+      <p>Grids adapt nicely on phones, tablets, and desktops.</p>
+    </article>
+    <article class="tile">
+      <img src="https://images.unsplash.com/photo-1508921912186-1d1a45ebb3c1?q=80&w=1400&auto=format&fit=crop" alt="Abstract colorful gradient" />
+      <h3>Modern Look</h3>
+      <p>Soft shadows, rounded corners, subtle gradients — all without external libraries.</p>
+    </article>
+    <article class="tile">
+      <img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?q=80&w=1400&auto=format&fit=crop" alt="Person holding a camera at sunset" />
+      <h3>Easy to Customize</h3>
+      <p>Swap images using any web URL (Unsplash, your CDN, etc.).</p>
+    </article>
+  </section>
+
+  <!-- ===== GALLERY ===== -->
+  <section id="gallery" class="section" aria-labelledby="gallery-title">
+    <h2 id="gallery-title">Gallery</h2>
+    <p class="lead">A responsive CSS grid with mixed image sizes. Replace <code>src</code> with your own links.</p>
+    <div class="gallery">
+      <img class="g1" src="https://images.unsplash.com/photo-1521295121783-8a321d551ad2?q=80&w=1800&auto=format&fit=crop" alt="Mountain range under a starry sky" />
+      <img class="g2" src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?q=80&w=1500&auto=format&fit=crop" alt="Foggy forest at sunrise" />
+      <img class="g3" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1200&auto=format&fit=crop" alt="Desert dunes with long shadows" />
+      <img class="g4" src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?q=80&w=1800&auto=format&fit=crop" alt="Snowy mountain with a bright sky" />
+    </div>
+  </section>
+
+  <!-- ===== ARTICLES / CARDS ===== -->
+  <section id="articles" class="section" aria-labelledby="articles-title">
+    <h2 id="articles-title">Latest Articles</h2>
+    <p class="lead">Sample content cards with categories and call-to-action links.</p>
+    <div class="cards">
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=1600&auto=format&fit=crop" alt="Circuit board close-up with blue lighting" />
+        <div class="body">
+          <span class="chip">Hardware · 6 min</span>
+          <h3>Designing for Performance</h3>
+          <p>Learn how to balance aesthetics and speed with modern techniques.</p>
+          <div class="actions">
+            <a class="link" href="#">Read more</a>
+            <small aria-label="Published date">Aug 21, 2025</small>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1510972527921-ce03766a1cf1?q=80&w=1600&auto=format&fit=crop" alt="Minimal workspace with notebook and plant" />
+        <div class="body">
+          <span class="chip">Design · 4 min</span>
+          <h3>Color Systems That Scale</h3>
+          <p>Create palettes that remain consistent across pages and platforms.</p>
+          <div class="actions">
+            <a class="link" href="#">Read more</a>
+            <small aria-label="Published date">Aug 5, 2025</small>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1600&auto=format&fit=crop" alt="Laptop displaying code editor in a dark room" />
+        <div class="body">
+          <span class="chip">Code · 8 min</span>
+          <h3>Grid Layouts without the Headaches</h3>
+          <p>Use modern CSS to build complex layouts while keeping code simple.</p>
+          <div class="actions">
+            <a class="link" href="#">Read more</a>
+            <small aria-label="Published date">Jul 28, 2025</small>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" class="section" aria-labelledby="contact-title">
+    <h2 id="contact-title">Contact</h2>
+    <p class="lead">This form doesn’t send anywhere yet (no backend). Use it as a starter.</p>
+    <form onsubmit="event.preventDefault(); alert('Thanks! This demo form doesn\'t submit anywhere.');">
+      <div>
+        <label for="name">Your Name</label>
+        <input id="name" name="name" type="text" placeholder="Jane Doe" required />
+      </div>
+      <div>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="jane@example.com" required />
+      </div>
+      <div>
+        <label for="msg">Message</label>
+        <textarea id="msg" name="message" placeholder="Write your message…" required></textarea>
+      </div>
+      <button class="btn" type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© <span id="year"></span> GOOD BYE FROM AKISHA WEB SITE</p>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const navlinks = document.getElementById('navlinks');
+    menuBtn.addEventListener('click', () => {
+      const show = navlinks.classList.toggle('show');
+      menuBtn.setAttribute('aria-expanded', show ? 'true' : 'false');
+    });
+
+    // Close menu when clicking a link (mobile)
+    navlinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      navlinks.classList.remove('show');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+
+    // Set current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
